@@ -222,9 +222,8 @@ func (r *transportRouter) connectHTTPProxy(ctx context.Context, targetAddress st
 	if response.StatusCode != http.StatusOK {
 		_ = response.Body.Close()
 		_ = connection.Close()
-		return nil, fmt.Errorf("上游代理 CONNECT 失败: %s", response.Status)
+		return nil, &proxyConnectError{status: response.Status}
 	}
-	_ = response.Body.Close()
 	if reader.Buffered() > 0 {
 		connection = &bufferedConn{Conn: connection, reader: reader}
 	}

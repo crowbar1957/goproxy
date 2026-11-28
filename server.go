@@ -176,7 +176,7 @@ func decompress(body []byte, encoding string) ([]byte, error) {
 
 func (s *ProxyServer) handleProxyError(writer http.ResponseWriter, request *http.Request, err error) {
 	s.logger.Error("代理错误 [%s %s]: %v", request.Method, request.URL.Path, err)
-	http.Error(writer, "代理错误: "+err.Error(), http.StatusBadGateway)
+	http.Error(writer, "代理错误: "+friendlyProxyError(err), http.StatusBadGateway)
 }
 
 func (s *ProxyServer) loggingMiddleware(next http.Handler) http.Handler {
