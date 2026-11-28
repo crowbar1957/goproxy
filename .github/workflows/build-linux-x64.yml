@@ -19,7 +19,7 @@ jobs:
           go-version: stable
 
       - name: Download Go modules
-        run: go mod download
+        run: go mod tidy
 
       - name: Build Linux x64 executable
         run: |
